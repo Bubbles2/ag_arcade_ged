@@ -11,7 +11,7 @@ import {
 } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { Buffer } from 'buffer';
-import { Layout, Input, Button, Text} from '@ui-kitten/components';
+import { Layout, Input, Button, Text } from '@ui-kitten/components';
 import Icon from 'react-native-vector-icons/MaterialIcons';
 
 import { SearchServices } from '../services/SearchServices';
@@ -96,7 +96,7 @@ const LoginScreen = ({ navigation }) => {
             console.log('✅ Status fetched:', data?.status);
 
             if (data?.ServerStatus?.airsStatus === 'OK') {
-                navigation.replace('search');
+                navigation.replace('dashboard');
             } else {
                 Alert.alert('Error', 'Something went wrong. Please try again.');
             }
