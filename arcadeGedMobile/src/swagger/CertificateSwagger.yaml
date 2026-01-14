@@ -1,0 +1,138 @@
+openapi: 3.0.0
+info:
+  version: 1.0.0
+  title: Certificates Interface
+servers:
+  - url: https://cr.com/
+tags:
+  - name: DocumentCertificate
+paths:
+  /v1/certificates/{identifier}/document:
+    get:
+      description: |
+        Read in an unstructured format (PDF, image) a document such as a marriage certificate.
+        Example: ``http://registry.com/v1/certificates/COCODYNAI2022318/document?format=json``
+      operationId: readDocumentCertificate
+      security:
+        - BearerAuth: [ pr.document.read, cr.document.read ]
+      tags:
+        - DocumentCertificate
+      parameters:
+        - name: identifier
+          in: path
+          description: Unique Identity Certificate (OFFICE-CODE:CERTIFICATE-TYPE:YEAR:CERTIFICATE-NUMBER)
+          required: true
+          schema:
+            type: string
+        - name: format
+          in: query
+          description: |
+            The expected format of the document.
+            If the document is not available at this format, it must be converted.
+            TBD: one format for certificate data.
+          required: true
+          schema:
+            type: string
+            enum: [ 'pdf', 'json' ]
+      responses:
+        200:
+          description: The document(s) is/are found and returned, as binary data in a MIME multipart structure.
+          content:
+            multipart/mixed:
+              schema:
+                type: object
+                properties:
+                  documents:
+                    type: array
+                    items:
+                      type: string
+                      format: binary
+                additionalProperties: false
+              encoding:
+                documents:
+                  contentType: application/pdf, application/json
+        400:
+          description: Invalid parameter
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        401:
+          description: Client must be authenticated
+        403:
+          description: Service forbidden
+        404:
+          description: Unknown certificate
+        415:
+          description: Unsupported format
+        500:
+          description: Unexpected error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+components:
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  schemas:
+    Error:
+      type: object
+      required:
+        - code
+        - message
+      properties:
+        code:
+          type: integer
+          format: int32
+        message:
+          type: string
+      additionalProperties: false
+    Attributes:
+      type: object
+      additionalProperties:
+        oneOf:
+          - type: string
+          - type: integer
+          - type: number
+          - type: boolean
+      # Or ?:
+      #additionalProperties: true
+    Expression:
+      type: object
+      required:
+        - attributeName
+        - operator
+        - value
+      properties:
+        attributeName:
+          type: string
+        operator:
+          type: string
+          enum: [ '<', '>', '=', '>=', '<=' ]
+        value:
+          oneOf:
+            - type: string
+            - type: integer
+            - type: number
+            - type: boolean
+      additionalProperties: false
+    Expressions:
+      type: array
+      items:
+        $ref: '#/components/schemas/Expression'
+    MatchingError:
+      type: array
+      items:
+        type: object
+        properties:
+          attributeName:
+            type: string
+          errorCode:
+            type: integer
+            format: int32
+            enum: [ 0, 1 ]
+            description: 0=attribute does not exist; 1=attribute exists but does not match
+        additionalProperties: false

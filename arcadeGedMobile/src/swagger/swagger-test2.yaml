@@ -1,0 +1,54 @@
+swagger: "2.0"
+info:
+  title: Sample API
+  version: "1.0.0"
+  description: A simple API for testing Swagger code generation
+
+host: localhost:3001
+basePath: /v1
+schemes:
+  - https
+  - http
+
+paths:
+  /users:
+    get:
+      summary: Get all users
+      operationId: getUsers
+      produces:
+        - application/json
+      responses:
+        200:
+          description: A list of users
+          schema:
+            type: array
+            items:
+              $ref: "#/definitions/User"
+
+  /users/{id}:
+    get:
+      summary: Get user by ID
+      operationId: getUserById
+      produces:
+        - application/json
+      parameters:
+        - name: id
+          in: path
+          required: true
+          type: integer
+      responses:
+        200:
+          description: A single user
+          schema:
+            $ref: "#/definitions/User"
+
+definitions:
+  User:
+    type: object
+    properties:
+      id:
+        type: integer
+      name:
+        type: string
+      email:
+        type: string

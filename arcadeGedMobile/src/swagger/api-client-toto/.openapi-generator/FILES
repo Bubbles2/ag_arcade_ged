@@ -1,0 +1,15 @@
+.gitignore
+.npmignore
+.openapi-generator-ignore
+api.ts
+base.ts
+common.ts
+configuration.ts
+docs/AttributesValue.md
+docs/DocumentCertificateApi.md
+docs/Error.md
+docs/Expression.md
+docs/MatchingErrorInner.md
+docs/ReadDocumentCertificate200Response.md
+git_push.sh
+index.ts
