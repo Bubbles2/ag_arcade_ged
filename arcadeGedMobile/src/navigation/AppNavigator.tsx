@@ -10,13 +10,15 @@ import SearchScreen from '../screens/SearchScreen';
 import ViewerScreen from '../screens/ViewerScreen';
 import DocumentDetailsCard from "../screens/DocumentDetailsCard";
 
+import MainTabNavigator from './MainTabNavigator';
+
 const Stack = createNativeStackNavigator();
 
 const AppNavigator = () => (
     <NavigationContainer>
         <Stack.Navigator initialRouteName="login">
             <Stack.Screen name="login" component={LoginScreen} options={{ headerShown: false }} />
-            <Stack.Screen name="dashboard" component={DashboardScreen} options={{ headerShown: false }} />
+            <Stack.Screen name="dashboard" component={MainTabNavigator} options={{ headerShown: false }} />
             <Stack.Screen name="contactsList" component={ContactsListScreen} options={{ headerShown: false }} />
             <Stack.Screen name="contactEdit" component={ContactEditScreen} options={{ headerShown: false }} />
             <Stack.Screen name="result" component={ResultScreen} />

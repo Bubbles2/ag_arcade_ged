@@ -9,14 +9,14 @@ const DashboardScreen = ({ navigation }) => {
             <View style={styles.buttonContainer}>
                 <Button
                     style={styles.button}
-                    onPress={() => navigation.navigate('search')}
+                    onPress={() => navigation.navigate('Search')}
                 >
                     Search GD
                 </Button>
                 <Button
                     style={styles.button}
                     status='info'
-                    onPress={() => navigation.navigate('contactsList')}
+                    onPress={() => navigation.navigate('Contacts')}
                 >
                     Contacts
                 </Button>
