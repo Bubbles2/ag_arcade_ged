@@ -96,7 +96,7 @@ const LoginScreen = ({ navigation }) => {
             console.log('✅ Status fetched:', data?.status);
 
             if (data?.ServerStatus?.airsStatus === 'OK') {
-                navigation.replace('dashboard');
+                navigation.replace('main');
             } else {
                 Alert.alert('Error', 'Something went wrong. Please try again.');
             }

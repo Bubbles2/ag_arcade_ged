@@ -18,7 +18,7 @@ const AppNavigator = () => (
     <NavigationContainer>
         <Stack.Navigator initialRouteName="login">
             <Stack.Screen name="login" component={LoginScreen} options={{ headerShown: false }} />
-            <Stack.Screen name="dashboard" component={MainTabNavigator} options={{ headerShown: false }} />
+            <Stack.Screen name="main" component={MainTabNavigator} options={{ headerShown: false }} />
             <Stack.Screen name="contactsList" component={ContactsListScreen} options={{ headerShown: false }} />
             <Stack.Screen name="contactEdit" component={ContactEditScreen} options={{ headerShown: false }} />
             <Stack.Screen name="result" component={ResultScreen} />
