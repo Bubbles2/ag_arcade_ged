@@ -20,7 +20,7 @@ const SearchScreen = ({ navigation }) => {
     const [loading, setLoading] = useState(false);
 
     const buildSearchString = (fields, phrase) =>
-        fields.map(field => `${field.code}="%${phrase}%"`).join(' OR ');
+        fields.map(field => `${field.code}="+${phrase}+"`).join(' OR ');
 
     const handleViewDetails = (ref) => {
         const doc = documents.find(d => d.refAirs === ref);
@@ -42,12 +42,20 @@ const SearchScreen = ({ navigation }) => {
             const base64 = await SearchServices.fetchConfigFile();
             const xmlString = decodeURIComponent(escape(atob(base64)));
             const contentTypes = await SearchServices.fetchContentTypeInfo(xmlString);
-
+            const allDocuments = [];
             for (const contentType of contentTypes) {
                 const searchStr = buildSearchString(contentType.fields, query);
-                const data = await SearchServices.extendedSearch(searchStr);
-                setDocuments(data?.WSExtendSearchResult?.documents || []);
+                try {
+                    console.log('Search string: - code  ', searchStr + ' - code ' + contentType.code);
+                    const data = await SearchServices.extendedSearch(searchStr, contentType.code);
+                    const docs = data?.WSExtendSearchResult?.documents || [];
+                    allDocuments.push(...docs);
+                } catch (error) {
+                    console.error('Search error:', error);
+                }
             }
+            setDocuments(allDocuments);
+            console.log('All documents:', JSON.stringify(allDocuments, null, 2));
         } catch (error) {
             console.error('Search error:', error);
         } finally {
@@ -62,7 +70,7 @@ const SearchScreen = ({ navigation }) => {
                 behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
             >
                 <Layout style={{ flex: 1 }}>
-                    <Header title="ArcadeGED" onRefresh={() => {}} showBack={false} />
+                    <Header title="ArcadeGED" onRefresh={() => { }} showBack={false} />
 
                     {/* 🔍 Search Bar */}
                     <View style={styles.searchContainer}>
