@@ -90,10 +90,10 @@ export class SearchServices {
     }
 
     // ✅ Extended search
-    static async extendedSearch(searchPath) {
+    static async extendedSearch(searchPath, contentTypeCode) {
         const encoded = encodeURIComponent(searchPath);
         return await this.apiRequest(
-            `/extendSearch/search4FieldsAndAttachments?airsRequest=${encoded}&ctyCodes=ACTE`
+            `/extendSearch/search4FieldsAndAttachments?airsRequest=${encoded}&ctyCodes=${contentTypeCode}`
         );
     }
 

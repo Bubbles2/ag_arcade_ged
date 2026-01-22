@@ -95,3 +95,58 @@ To learn more about React Native, take a look at the following resources:
 - [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
 - [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
 - [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+
+# Project Documentation
+
+## Services & Functions
+
+### SearchServices (`src/services/SearchServices.js`)
+Service for handling search operations, configuration fetching, and document retrieval.
+
+| Function | Description |
+|----------|-------------|
+| `init()` | Initializes the service by loading `baseUrl` and `auth` headers from AsyncStorage. |
+| `buildUrl(path)` | Constructs the full API URL using the stored `baseUrl`. |
+| `apiRequest(path)` | Unified method for making API requests with valid headers. |
+| `fetchConfigFile()` | Fetches the XML configuration file from the server. |
+| `fetchAppStatus()` | Checks the health status of the application. |
+| `fetchContentTypeInfo(xmlString)` | Parses XML to extract content type codes and fetches their configuration. |
+| `extendedSearch(searchPath, contentTypeCode)` | Performs an extended search query. |
+| `getDocById(refAirs)` | Retrieves document details using its reference ID (`refAirs`). |
+| `getAttachByDocId(refAirs)` | Fetches attachments associated with a specific document. |
+| `fetchStatus()` | Fetches the system status (proxy post to `/fetchStatus`). |
+
+### DocumentProcessor (`src/services/DocumentProcessor.js`)
+Helper class for processing and filtering document search results.
+
+| Function | Description |
+|----------|-------------|
+| `constructor(documents)` | Initializes the processor with a list of documents. |
+| `processDocuments(searchQry)` | Filters documents based on search query matching fields. |
+| `extractFieldNames(queryString)` | Extracts field names from a query string (e.g., `field='value'`). |
+
+### UserService (`src/services/UserService.ts`)
+Service for user-related operations using the Swagger API client.
+
+| Function | Description |
+|----------|-------------|
+| `getAllUsers()` | Fetches a list of all users. |
+| `getUserById(id)` | Fetches details of a specific user by ID. |
+| `fetchStatus()` | Checks connection status and debugs authentication headers. |
+
+### ParseData (`src/services/parseData.js`)
+Utility class for parsing XML and JSON data related to content flows.
+
+| Function | Description |
+|----------|-------------|
+| `parseContentType(xml)` | Parses XML to extract flows and content type associations. |
+| `parseFieldInfo(jsonData)` | Extracts text fields from content type JSON data. |
+| `extractFlowAndContentTypeCodes(xmlString)` | robustly extracts flow and content type codes from XML. |
+| `extractCodeFromXml(xmlString)` | Extracts specific content type codes from XML. |
+
+### API Utils (`src/utils/apiUtils.ts`)
+Utility functions for handling API responses and errors.
+
+| Function | Description |
+|----------|-------------|
+| `handleApiError(error)` | Standardized error handler for API requests. Parses both server responses and network errors. |
